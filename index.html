@@ -92,9 +92,9 @@
             <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-ice-600 text-white text-[10px] font-extrabold flex items-center justify-center">!</span>
           </button>
           <button id="identityPillBtn" onclick="openIdentityModal()"
-                  class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-ice-600 text-white shadow-2xs active:scale-95 transition">
-            <i id="identityRoleIcon" class="fa-solid fa-crown text-snow-100"></i>
-            <span id="identityNicknameLabel" class="max-w-[74px] truncate">小吉郎</span>
+                  class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-white border border-snow-300 text-ink-800 shadow-2xs active:scale-95 transition">
+            <i id="identityRoleIcon" class="fa-solid fa-user text-ice-600"></i>
+            <span id="identityNicknameLabel" class="max-w-[74px] truncate">訪客</span>
           </button>
         </div>
       </div>
@@ -110,7 +110,7 @@
         <div class="flex items-center gap-1.5 min-w-0">
           <h2 id="currentDayTitle" class="text-base font-extrabold text-ink-800 truncate">Day 1 關西機場 &gt; 難波心齋橋</h2>
           <button type="button" onclick="editDayTitle()" title="修改當日標題"
-                  class="traveler-only shrink-0 w-6 h-6 rounded-lg text-ink-500 hover:bg-snow-100 flex items-center justify-center">
+                  class="traveler-only hidden shrink-0 w-6 h-6 rounded-lg text-ink-500 hover:bg-snow-100 flex items-center justify-center">
             <i class="fa-solid fa-pen text-[10px]"></i>
           </button>
         </div>
@@ -120,13 +120,12 @@
             ¥ 預估花費
           </button>
           <button type="button" onclick="openAddItineraryModal()"
-                  class="traveler-only px-3 py-1.5 rounded-xl bg-ice-600 hover:bg-ice-700 text-white text-xs font-bold shadow-2xs transition">
+                  class="traveler-only hidden px-3 py-1.5 rounded-xl bg-ice-600 hover:bg-ice-700 text-white text-xs font-bold shadow-2xs transition">
             + 新增
           </button>
         </div>
       </div>
 
-      <!-- 截圖 2：預估花費面板 -->
       <div id="budgetSummaryCard" class="hidden sketch-card bg-white border-snow-200 rounded-2xl p-3.5 space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="text-ink-600 font-bold">本日預估現金</span>
@@ -142,15 +141,14 @@
         </div>
       </div>
 
-      <!-- 航班卡（Day 1 去程 / Day 5 回程） -->
       <div id="day1FlightCard" class="hidden sketch-card bg-white border-snow-200 rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div id="outboundFlightHeader" class="flex items-center gap-2 min-w-0 flex-1"></div>
           <button type="button" onclick="openEditFlightModal('outbound')"
-                  class="traveler-only px-2.5 py-1 rounded-lg bg-white border border-snow-300 text-ink-700 text-[11px] font-bold">修改</button>
+                  class="traveler-only hidden px-2.5 py-1 rounded-lg bg-white border border-snow-300 text-ink-700 text-[11px] font-bold">修改</button>
         </div>
         <div id="outboundFlightDisplay"></div>
-        <div class="traveler-only grid grid-cols-4 gap-1.5 pt-1">
+        <div class="traveler-only hidden grid grid-cols-4 gap-1.5 pt-1">
           <button type="button" onclick="notifyFlightStage('outbound', 'arrived_airport')" class="py-1.5 px-1 rounded-xl border border-snow-300 bg-snow-50 hover:bg-snow-100 text-ink-700 text-[11px] font-bold">抵達機場</button>
           <button type="button" onclick="notifyFlightStage('outbound', 'boarding')" class="py-1.5 px-1 rounded-xl border border-snow-300 bg-snow-50 hover:bg-snow-100 text-ink-700 text-[11px] font-bold">已登機</button>
           <button type="button" onclick="notifyFlightStage('outbound', 'landed')" class="py-1.5 px-1 rounded-xl border border-snow-300 bg-snow-50 hover:bg-snow-100 text-ink-700 text-[11px] font-bold">已抵達</button>
@@ -165,13 +163,13 @@
         <div class="flex items-center justify-between gap-2">
           <div id="returnFlightHeader" class="flex items-center gap-2 min-w-0 flex-1"></div>
           <button type="button" onclick="openEditFlightModal('return')"
-                  class="traveler-only px-2.5 py-1 rounded-lg bg-white border border-snow-300 text-ink-700 text-[11px] font-bold">修改</button>
+                  class="traveler-only hidden px-2.5 py-1 rounded-lg bg-white border border-snow-300 text-ink-700 text-[11px] font-bold">修改</button>
         </div>
         <div id="returnFlightDisplay"></div>
       </div>
     </section>
 
-    <!-- TAB 2: 分帳 -->
+    <!-- TAB 2: 分帳（僅旅行者可見） -->
     <section id="section-expenses" class="hidden space-y-3">
       <div class="sketch-card bg-white border-snow-200 rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
@@ -222,9 +220,9 @@
 
     <!-- TAB 3: 照片 -->
     <section id="section-diary" class="hidden space-y-3">
-      <div class="traveler-only sketch-card bg-white border-snow-200 rounded-2xl p-4 space-y-3">
+      <div class="traveler-only hidden sketch-card bg-white border-snow-200 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-extrabold text-ink-800"><i class="fa-solid fa-camera text-ice-600 mr-1.5"></i>上傳旅行照片</h2>
+          <h2 class="text-sm font-extrabold text-ink-800"><i class="fa-solid fa-camera text-ice-600 mr-1.5"></i>上傳日本旅行照片</h2>
           <select id="diaryDaySelect" class="px-2.5 py-1.5 rounded-xl border border-snow-300 bg-snow-50 text-xs font-bold text-ink-800">
             <option value="1">Day 1 (3/24)</option>
             <option value="2">Day 2 (3/25)</option>
@@ -269,7 +267,7 @@
       </div>
 
       <div id="shopSubView-official" class="space-y-3">
-        <div id="travelerSettlementCard" class="hidden sketch-card bg-white border-snow-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="sketch-card bg-white border-snow-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div class="text-xs font-extrabold text-ink-800">
             <span>待買總計：</span>
             <span id="travelerTotalPiecesText" class="text-ice-700">0 件</span>
@@ -288,7 +286,7 @@
         <div class="sketch-card bg-white border-snow-200 rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-extrabold text-ink-800">🌠 親友許願池</h2>
-            <p class="text-xs text-ink-600 mt-0.5">僅您本人與旅行者看得到！</p>
+            <p class="text-xs text-ink-600 mt-0.5">訪客可新增與編輯自己的許願，旅行者可回覆狀態。</p>
           </div>
           <button type="button" onclick="openAddWishModal()"
                   class="writable-only shrink-0 py-2 px-3.5 rounded-xl bg-ice-600 text-white font-bold text-xs">
@@ -300,9 +298,8 @@
     </section>
   </main>
 
-  <!-- 底部固定導覽列（對齊截圖 4 欄） -->
   <nav id="bottomTabBar" class="fixed bottom-0 inset-x-0 z-30 bg-snow-50/95 backdrop-blur-md border-t border-snow-200">
-    <div id="mainNavContainer" class="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5"></div>
+    <div id="mainNavContainer" class="max-w-xl mx-auto grid grid-cols-3 px-2 py-1.5"></div>
   </nav>
 
   <!-- ==================== MODALS ==================== -->
@@ -354,10 +351,7 @@
         <div class="grid grid-cols-3 gap-2">
           <input type="time" id="editTimeInput" required class="px-3 py-2 rounded-xl border border-snow-200 text-sm font-bold" />
           <select id="editCategoryInput" class="px-3 py-2 rounded-xl border border-snow-200 text-sm font-bold">
-            <option value="買">🛍️ 逛街</option>
-            <option value="食">🥢 美食</option>
-            <option value="拍">📷 打卡</option>
-            <option value="交">🚆 交通</option>
+            <option value="買">🛍️ 逛街</option><option value="食">🥢 美食</option><option value="拍">📷 打卡</option><option value="交">🚆 交通</option>
           </select>
           <input type="number" id="editCostInput" min="0" value="0" placeholder="預估 ¥" class="px-3 py-2 rounded-xl border border-snow-200 text-sm font-bold" />
         </div>
@@ -412,10 +406,11 @@
   <div id="addWishModal" class="fixed inset-0 z-50 hidden bg-ink-800/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl border-2 border-snow-200 shadow-2xl overflow-hidden card-enter">
       <div class="px-5 py-4 bg-snow-50 border-b border-snow-200 flex items-center justify-between">
-        <h3 class="font-extrabold text-ink-800 text-base">新增親友許願</h3>
+        <h3 id="wishModalTitle" class="font-extrabold text-ink-800 text-base">新增親友許願</h3>
         <button type="button" onclick="closeAddWishModal()" class="w-8 h-8 rounded-full bg-snow-100 text-ink-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="saveNewWishItem(event)" class="p-5 space-y-3">
+        <input type="hidden" id="wishEditIdInput" value="" />
         <div class="flex flex-wrap gap-2 text-xs font-bold">
           <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-snow-50 border border-snow-200"><input type="checkbox" value="pharmacy" checked class="wish-store-cb" /> 💊 藥妝</label>
           <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-snow-50 border border-snow-200"><input type="checkbox" value="donki" class="wish-store-cb" /> 🐧 Donki</label>
@@ -429,7 +424,7 @@
         <input type="file" id="wishPhotoInput" accept="image/*" onchange="handleWishPhotoSelect(event)" class="hidden" />
         <label for="wishPhotoInput" class="flex items-center justify-center gap-2 py-2.5 border-2 border-dashed border-snow-300 rounded-xl bg-snow-50 text-xs font-bold cursor-pointer">上傳商品照片</label>
         <div id="wishPhotoPreviewBox" class="hidden relative"><img id="wishPhotoPreviewImg" class="w-full max-h-36 object-contain rounded-xl" /></div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-ice-600 text-white font-extrabold text-sm">送出許願</button>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-ice-600 text-white font-extrabold text-sm">儲存許願</button>
       </form>
     </div>
   </div>
@@ -470,12 +465,12 @@
         <button id="identityCloseBtn" type="button" onclick="closeIdentityModal()" class="w-8 h-8 rounded-full bg-snow-100 text-ink-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-5 space-y-3">
-        <input type="text" id="identityNameInput" maxlength="12" placeholder="輸入訪客名字" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-200 text-sm font-bold" />
+        <input type="text" id="identityNameInput" maxlength="12" placeholder="輸入訪客名字（例如：媽媽、朋友）" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-200 text-sm font-bold" />
         <button type="button" onclick="saveFamilyIdentity()" class="w-full py-2.5 rounded-2xl bg-ice-600 text-white font-bold text-sm">以訪客進入</button>
         <div class="pt-2 border-t border-snow-200 space-y-2">
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="travelerPick-小吉郎" onclick="selectTravelerAccount('小吉郎')" class="py-2 rounded-xl border-2 border-ice-600 text-xs font-bold">👑 小吉郎</button>
-            <button type="button" id="travelerPick-吉郎" onclick="selectTravelerAccount('吉郎')" class="py-2 rounded-xl border border-snow-300 text-xs font-bold">吉郎</button>
+            <button type="button" id="travelerPick-小吉郎" onclick="selectTravelerAccount('小吉郎')" class="py-2 rounded-xl border-2 border-ice-600 bg-snow-100 text-ice-700 text-xs font-extrabold">👑 小吉郎</button>
+            <button type="button" id="travelerPick-吉郎" onclick="selectTravelerAccount('吉郎')" class="py-2 rounded-xl border border-snow-300 bg-white text-ink-700 text-xs font-bold">吉郎</button>
           </div>
           <input type="password" id="travelerPasscodeInput" inputmode="numeric" placeholder="旅行者密碼" class="w-full px-3 py-2 rounded-xl border border-snow-200 text-xs font-bold" />
           <button type="button" onclick="verifyAndLoginTraveler()" class="w-full py-2 rounded-xl bg-ink-800 text-white text-xs font-bold">旅行者登入</button>
@@ -540,7 +535,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const MY_FIREBASE_CONFIG = {
@@ -551,6 +546,10 @@
       messagingSenderId: "214454395557",
       appId: "1:214454395557:web:b7ca949b56fedce131634c"
     };
+
+    // 獨立日本資料庫前綴（徹底與韓國 seoul_trip_2026 分離）
+    const DB_ROOT_COLLECTION = 'osaka_trip_2027';
+    const DB_DOC_ID = 'main_board';
 
     const FIXED_TRAVELER_NAMES = ['小吉郎', '吉郎'];
     const SUPER_ADMIN_NAME = '小吉郎';
@@ -605,8 +604,8 @@
           costJpy: 6000,
           completed: false,
           subItems: [
-            { tag: '打卡', name: '道頓堀固力果跑跑人 ¥1,000', detail: '戎橋合照', mapQuery: '道頓堀 グリコサイン', linkUrl: 'https://map.naver.com/', completed: false },
-            { tag: '藥妝', name: '心齋橋藥妝店補貨 ¥5,000', detail: '', mapQuery: '心斎橋筋商店街', linkUrl: '', completed: false }
+            { tag: '打卡', name: '道頓堀固力果跑跑人 ¥1,000', detail: '戎橋合照', mapQuery: '道頓堀 グリコサイン', completed: false },
+            { tag: '藥妝', name: '心齋橋藥妝店補貨 ¥5,000', detail: '', mapQuery: '心斎橋筋商店街', completed: false }
           ]
         }
       ],
@@ -620,14 +619,19 @@
       notifications: []
     };
 
-    const IDENTITY_KEY = 'osaka30_identity_v1';
-    const LOCAL_KEY = 'osaka30_state_v1';
+    const IDENTITY_KEY = 'osaka30_identity_v2';
+    const LOCAL_KEY = 'osaka30_state_v2';
+
+    // 預設為訪客模式（不會一打開就進入旅行者）
     let userIdentity = (() => {
       try {
         const raw = JSON.parse(localStorage.getItem(IDENTITY_KEY) || '{}');
-        if (raw && raw.nickname) return { ...raw, role: FIXED_TRAVELER_NAMES.includes(raw.nickname) ? 'traveler' : 'family', configured: true };
+        if (raw && raw.nickname) {
+          const isTrav = FIXED_TRAVELER_NAMES.includes(raw.nickname) && raw.role === 'traveler';
+          return { nickname: raw.nickname, role: isTrav ? 'traveler' : 'family', configured: true };
+        }
       } catch (e) {}
-      return { nickname: '小吉郎', role: 'traveler', configured: true };
+      return { nickname: '訪客', role: 'family', configured: false };
     })();
 
     let tripState = (() => {
@@ -651,12 +655,10 @@
     let activeAlbumPhotos = [];
     let activeAlbumIndex = 0;
     let isCloudReadOnlyMode = false;
-    let hasInitialCloudSynced = false;
     let db = null, auth = null, sharedDocRef = null, photosColRef = null, shopPhotosColRef = null;
 
     const isTravelerMode = () => !isCloudReadOnlyMode && FIXED_TRAVELER_NAMES.includes(userIdentity.nickname) && userIdentity.role === 'traveler';
     const isSuperAdmin = () => isTravelerMode() && userIdentity.nickname === SUPER_ADMIN_NAME;
-    const isFamilyMode = () => !isTravelerMode();
 
     function saveLocal() {
       try { localStorage.setItem(LOCAL_KEY, JSON.stringify(tripState)); } catch (e) {}
@@ -685,9 +687,9 @@
         auth = getAuth(app);
         db = getFirestore(app);
         signInAnonymously(auth).catch(() => {});
-        sharedDocRef = doc(db, 'seoul_trip_2026', 'main_board');
-        photosColRef = collection(db, 'seoul_trip_2026', 'main_board', 'photos');
-        shopPhotosColRef = collection(db, 'seoul_trip_2026', 'main_board', 'shop_photos');
+        sharedDocRef = doc(db, DB_ROOT_COLLECTION, DB_DOC_ID);
+        photosColRef = collection(db, DB_ROOT_COLLECTION, DB_DOC_ID, 'photos');
+        shopPhotosColRef = collection(db, DB_ROOT_COLLECTION, DB_DOC_ID, 'shop_photos');
 
         onSnapshot(shopPhotosColRef, (snap) => {
           const map = {};
@@ -697,7 +699,6 @@
         });
 
         onSnapshot(sharedDocRef, (snap) => {
-          hasInitialCloudSynced = true;
           if (snap.exists()) {
             const incoming = snap.data();
             const mergedShop = (incoming.shoppingItems || []).map(item => {
@@ -728,28 +729,50 @@
       renderNavBar();
       renderHeaderIdentity();
       ['itinerary', 'expenses', 'diary', 'shopping'].forEach(t => {
-        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== activeMainTab);
+        const hide = (t === 'expenses' && !isTravelerMode()) || (t !== activeMainTab);
+        document.getElementById(`section-${t}`).classList.toggle('hidden', hide);
       });
       if (activeMainTab === 'itinerary') { renderDayTabs(); renderItinerary(); renderBudgetPanel(); }
-      if (activeMainTab === 'expenses') renderExpenses();
+      if (activeMainTab === 'expenses' && isTravelerMode()) renderExpenses();
       if (activeMainTab === 'diary') renderDiaryFeed();
       if (activeMainTab === 'shopping') shoppingSubMode === 'official' ? renderShoppingSection() : renderWishpoolSection();
     }
 
     function renderHeaderIdentity() {
+      const btn = document.getElementById('identityPillBtn');
+      const icon = document.getElementById('identityRoleIcon');
       document.getElementById('identityNicknameLabel').textContent = userIdentity.nickname || '訪客';
+      if (isTravelerMode()) {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-ice-600 text-white shadow-2xs active:scale-95 transition';
+        icon.className = isSuperAdmin() ? 'fa-solid fa-crown text-snow-100' : 'fa-solid fa-compass text-snow-100';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-white border border-snow-300 text-ink-800 shadow-2xs active:scale-95 transition';
+        icon.className = 'fa-solid fa-user text-ice-600';
+      }
       document.querySelectorAll('.traveler-only').forEach(el => el.classList.toggle('hidden', !isTravelerMode()));
       document.getElementById('superAdminCrownBtn').classList.toggle('hidden', !isSuperAdmin());
     }
 
+    // 訪客只顯示：行程、照片、採購；旅行者顯示：行程、分帳、照片、採購
     function renderNavBar() {
-      const tabs = [
-        { id: 'itinerary', label: '行程', icon: 'fa-route' },
-        { id: 'expenses', label: '分帳', icon: 'fa-yen-sign' },
-        { id: 'diary', label: '照片', icon: 'fa-images' },
-        { id: 'shopping', label: '採購', icon: 'fa-bag-shopping' }
-      ];
-      document.getElementById('mainNavContainer').innerHTML = tabs.map(t => {
+      const tabs = isTravelerMode()
+        ? [
+            { id: 'itinerary', label: '行程', icon: 'fa-route' },
+            { id: 'expenses', label: '分帳', icon: 'fa-yen-sign' },
+            { id: 'diary', label: '照片', icon: 'fa-images' },
+            { id: 'shopping', label: '採購', icon: 'fa-bag-shopping' }
+          ]
+        : [
+            { id: 'itinerary', label: '行程', icon: 'fa-route' },
+            { id: 'diary', label: '照片', icon: 'fa-images' },
+            { id: 'shopping', label: '採購', icon: 'fa-bag-shopping' }
+          ];
+
+      if (!tabs.some(t => t.id === activeMainTab)) activeMainTab = 'itinerary';
+
+      const navEl = document.getElementById('mainNavContainer');
+      navEl.className = `max-w-xl mx-auto grid ${tabs.length === 4 ? 'grid-cols-4' : 'grid-cols-3'} px-2 py-1.5`;
+      navEl.innerHTML = tabs.map(t => {
         const active = activeMainTab === t.id;
         return `<button type="button" onclick="switchMainTab('${t.id}')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-extrabold transition ${active ? 'text-ice-700' : 'text-ink-500'}">
           <i class="fa-solid ${t.icon} text-sm mb-0.5"></i><span>${t.label}</span>
@@ -757,7 +780,14 @@
       }).join('');
     }
 
-    window.switchMainTab = (tab) => { activeMainTab = tab; renderAll(); };
+    window.switchMainTab = (tab) => {
+      if (tab === 'expenses' && !isTravelerMode()) {
+        showToast('分帳僅限旅行者查看');
+        return;
+      }
+      activeMainTab = tab;
+      renderAll();
+    };
 
     // -------------------- 行程 --------------------
     function renderDayTabs() {
@@ -812,6 +842,7 @@
     }
 
     window.notifyFlightStage = (leg, stage) => {
+      if (!isTravelerMode()) return;
       const map = { arrived_airport: '抵達機場', boarding: '已登機', landed: '已抵達', cleared: '已出關' };
       pushNotif(`${userIdentity.nickname} 航班更新：${map[stage]}`, `${leg === 'outbound' ? '去程' : '回程'}狀態已回報`, 'itinerary');
       syncStateEverywhere();
@@ -868,6 +899,7 @@
     }
 
     window.moveSubItemToNextDay = (itemId, subIdx) => {
+      if (!isTravelerMode()) return;
       const item = (tripState.items || []).find(i => i.id === itemId);
       if (!item || !item.subItems?.[subIdx]) return;
       const [sub] = item.subItems.splice(subIdx, 1);
@@ -883,12 +915,14 @@
     };
 
     window.editDayTitle = () => {
+      if (!isTravelerMode()) return;
       const meta = tripState.daysMeta[currentDay];
       const next = prompt('修改當日標題：', meta.title || '');
       if (next !== null) { meta.title = next.trim(); syncStateEverywhere(); renderAll(); }
     };
 
     window.openAddItineraryModal = () => {
+      if (!isTravelerMode()) return;
       document.getElementById('editModalTitle').textContent = `新增 Day ${currentDay} 行程`;
       document.getElementById('editItemId').value = '';
       document.getElementById('editTimeInput').value = '15:00';
@@ -902,6 +936,7 @@
     };
 
     window.openEditItineraryModal = (id) => {
+      if (!isTravelerMode()) return;
       const item = (tripState.items || []).find(i => i.id === id);
       if (!item) return;
       document.getElementById('editModalTitle').textContent = '編輯行程';
@@ -938,6 +973,7 @@
 
     window.saveItineraryItem = (e) => {
       e.preventDefault();
+      if (!isTravelerMode()) return;
       const id = document.getElementById('editItemId').value;
       const subItems = Array.from(document.querySelectorAll('.sub-row')).map(r => ({
         tag: r.querySelector('.sub-tag').value.trim(),
@@ -969,6 +1005,7 @@
     };
 
     window.deleteItineraryItem = (id) => {
+      if (!isTravelerMode()) return;
       tripState.items = (tripState.items || []).filter(i => i.id !== id);
       syncStateEverywhere();
       renderAll();
@@ -982,15 +1019,17 @@
     };
     window.clearQuickJpyCalc = () => { document.getElementById('quickJpyInput').value = ''; calculateQuickJpyToTwd(); };
     window.openAddExpenseWithQuickJpy = () => {
+      if (!isTravelerMode()) return;
       const v = parseFloat(document.getElementById('quickJpyInput').value) || 0;
       openAddExpenseModal();
       if (v > 0) { document.getElementById('expCurrencyInput').value = 'JPY'; document.getElementById('expAmountInput').value = v; }
     };
-    window.updateJpyRate = (val) => { const n = parseFloat(val); if (n > 0) { tripState.jpyRate = n; document.getElementById('calcRateDisplay').textContent = n; syncStateEverywhere(); renderExpenses(); } };
-    window.openAddExpenseModal = () => { document.getElementById('expTitleInput').value = ''; document.getElementById('expAmountInput').value = ''; document.getElementById('addExpenseModal').classList.remove('hidden'); };
+    window.updateJpyRate = (val) => { if (!isTravelerMode()) return; const n = parseFloat(val); if (n > 0) { tripState.jpyRate = n; document.getElementById('calcRateDisplay').textContent = n; syncStateEverywhere(); renderExpenses(); } };
+    window.openAddExpenseModal = () => { if (!isTravelerMode()) return; document.getElementById('expTitleInput').value = ''; document.getElementById('expAmountInput').value = ''; document.getElementById('addExpenseModal').classList.remove('hidden'); };
     window.closeAddExpenseModal = () => document.getElementById('addExpenseModal').classList.add('hidden');
     window.saveNewExpense = (e) => {
       e.preventDefault();
+      if (!isTravelerMode()) return;
       tripState.expenses = tripState.expenses || [];
       tripState.expenses.unshift({
         id: 'exp-' + Date.now(),
@@ -1005,7 +1044,7 @@
       syncStateEverywhere();
       renderExpenses();
     };
-    window.deleteExpenseItem = (id) => { tripState.expenses = (tripState.expenses || []).filter(e => e.id !== id); syncStateEverywhere(); renderExpenses(); };
+    window.deleteExpenseItem = (id) => { if (!isTravelerMode()) return; tripState.expenses = (tripState.expenses || []).filter(e => e.id !== id); syncStateEverywhere(); renderExpenses(); };
 
     function renderExpenses() {
       const rate = parseFloat(tripState.jpyRate) || 4.6;
@@ -1035,6 +1074,7 @@
 
     // -------------------- 照片 --------------------
     window.handleDirectPhotoUpload = (e) => {
+      if (!isTravelerMode()) return;
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       const box = document.getElementById('photoUploadStatusBox');
@@ -1053,6 +1093,7 @@
     };
 
     window.publishPendingDiaryPhotos = async () => {
+      if (!isTravelerMode()) return;
       const day = Number(document.getElementById('diaryDaySelect').value);
       const meta = tripState.daysMeta[day] || DEFAULT_TRIP_STATE.daysMeta[day];
       for (let i = 0; i < pendingDiaryUploadPhotos.length; i++) {
@@ -1062,7 +1103,7 @@
       }
       pendingDiaryUploadPhotos = [];
       document.getElementById('photoUploadStatusBox').classList.add('hidden');
-      pushNotif(`${userIdentity.nickname} 發布了 Day ${day} 新照片`, '點擊前往照片區查看', 'diary');
+      pushNotif(`${userIdentity.nickname} 發布了 Day ${day} 日本照片`, '點擊前往照片區查看', 'diary');
       syncStateEverywhere();
       renderDiaryFeed();
       showToast('照片已發布');
@@ -1072,7 +1113,7 @@
       const photos = [...cloudPhotosList, ...(tripState.diaries || [])].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
       const el = document.getElementById('diaryFeedContainer');
       if (!photos.length) {
-        el.innerHTML = `<div class="sketch-card bg-white border-dashed border-snow-300 rounded-2xl p-8 text-center text-xs text-ink-500">尚未發布任何照片</div>`;
+        el.innerHTML = `<div class="sketch-card bg-white border-dashed border-snow-300 rounded-2xl p-8 text-center text-xs text-ink-500">尚未發布任何日本旅行照片</div>`;
         return;
       }
       activeAlbumPhotos = photos;
@@ -1086,7 +1127,7 @@
         </div>`).join('')}</div>`;
     }
 
-    // -------------------- 採購與許願 --------------------
+    // -------------------- 採購與許願（訪客與旅行者皆可編輯購物清單與自己的許願） --------------------
     window.switchShoppingSubMode = (mode) => {
       shoppingSubMode = mode;
       document.getElementById('shopModeBtn-official').className = mode === 'official' ? 'py-2 px-3 rounded-xl text-xs font-extrabold bg-ice-600 text-white' : 'py-2 px-3 rounded-xl text-xs font-extrabold text-ink-700';
@@ -1097,7 +1138,6 @@
     };
 
     function renderShoppingSection() {
-      document.getElementById('travelerSettlementCard').classList.toggle('hidden', !isTravelerMode());
       const items = tripState.shoppingItems || [];
       const pendingPieces = items.filter(i => !i.bought && !i.notFound).reduce((s, i) => s + (i.selfQty || 0), 0);
       document.getElementById('travelerTotalPiecesText').textContent = `${pendingPieces} 件`;
@@ -1121,19 +1161,17 @@
         return `
           <div data-shop-id="${item.id}" class="shopping-card sketch-card bg-white border-snow-200 rounded-2xl p-3 flex items-center justify-between gap-2 ${item.bought ? 'opacity-60' : ''}">
             <div class="flex items-center gap-2 min-w-0">
-              ${isTravelerMode() ? `<button type="button" data-drag-id="${item.id}" class="drag-handle text-ink-500 px-1"><i class="fa-solid fa-grip-lines text-xs"></i></button>` : ''}
               ${photo ? `<img src="${photo}" onclick="openLightboxSrc('${photo}','${item.name}')" class="w-11 h-11 rounded-xl object-cover border border-snow-200 cursor-pointer shrink-0" />` : ''}
               <div class="min-w-0">
                 <p class="text-xs sm:text-sm font-extrabold text-ink-800 truncate ${item.bought ? 'line-through text-ink-500' : ''}">${item.name}${statusTag}</p>
                 <p class="text-[11px] text-ink-500">數量 ${item.selfQty || 1}${item.note ? ' • ' + item.note : ''}</p>
               </div>
             </div>
-            ${isTravelerMode() ? `
-              <div class="flex items-center gap-1.5 shrink-0 text-[11px] font-bold">
-                <button type="button" onclick="toggleShopBought('${item.id}')" class="px-2 py-1 rounded-lg bg-snow-100 text-ink-700">${item.bought ? '取消' : '打勾'}</button>
-                <button type="button" onclick="markShopNotFound('${item.id}')" class="px-2 py-1 rounded-lg bg-snow-100 text-ink-700">沒找到</button>
-                <button type="button" onclick="deleteShopItem('${item.id}')" class="px-2 py-1 rounded-lg bg-snow-100 text-rose-600">刪除</button>
-              </div>` : ''}
+            <div class="flex items-center gap-1.5 shrink-0 text-[11px] font-bold">
+              <button type="button" onclick="toggleShopBought('${item.id}')" class="px-2 py-1 rounded-lg bg-snow-100 text-ink-700">${item.bought ? '取消' : '打勾'}</button>
+              <button type="button" onclick="markShopNotFound('${item.id}')" class="px-2 py-1 rounded-lg bg-snow-100 text-ink-700">沒找到</button>
+              <button type="button" onclick="deleteShopItem('${item.id}')" class="px-2 py-1 rounded-lg bg-snow-100 text-rose-600">刪除</button>
+            </div>
           </div>`;
       }).join('');
     }
@@ -1171,7 +1209,7 @@
       tripState.shoppingItems.unshift(item);
       if (tempShopPhotoDataUrl && shopPhotosColRef && !isCloudReadOnlyMode) {
         cloudShopPhotosMap[id] = tempShopPhotoDataUrl;
-        await setDoc(doc(db, 'seoul_trip_2026', 'main_board', 'shop_photos', id), { photoDataUrl: tempShopPhotoDataUrl, updatedAt: Date.now() });
+        await setDoc(doc(db, DB_ROOT_COLLECTION, DB_DOC_ID, 'shop_photos', id), { photoDataUrl: tempShopPhotoDataUrl, updatedAt: Date.now() });
       }
       closeAddShoppingModal();
       await syncStateEverywhere();
@@ -1182,43 +1220,95 @@
     window.markShopNotFound = (id) => { const it = tripState.shoppingItems.find(x => x.id === id); if (it) { it.notFound = !it.notFound; it.bought = false; syncStateEverywhere(); renderShoppingSection(); } };
     window.deleteShopItem = async (id) => {
       tripState.shoppingItems = (tripState.shoppingItems || []).filter(x => x.id !== id);
-      if (shopPhotosColRef && !isCloudReadOnlyMode) await deleteDoc(doc(db, 'seoul_trip_2026', 'main_board', 'shop_photos', id)).catch(() => {});
+      if (shopPhotosColRef && !isCloudReadOnlyMode) await deleteDoc(doc(db, DB_ROOT_COLLECTION, DB_DOC_ID, 'shop_photos', id)).catch(() => {});
       syncStateEverywhere();
       renderShoppingSection();
     };
 
-    window.openAddWishModal = () => { tempWishPhotoDataUrl = ''; document.getElementById('wishNameInput').value = ''; document.getElementById('wishNoteInput').value = ''; document.getElementById('addWishModal').classList.remove('hidden'); };
+    window.openAddWishModal = () => {
+      tempWishPhotoDataUrl = '';
+      document.getElementById('wishModalTitle').textContent = '新增親友許願';
+      document.getElementById('wishEditIdInput').value = '';
+      document.getElementById('wishNameInput').value = '';
+      document.getElementById('wishQtyInput').value = '1';
+      document.getElementById('wishNoteInput').value = '';
+      document.getElementById('wishPhotoPreviewBox').classList.add('hidden');
+      document.getElementById('addWishModal').classList.remove('hidden');
+    };
+    window.openEditWishModal = (wishId) => {
+      const w = (tripState.wishpoolItems || []).find(x => x.id === wishId);
+      if (!w) return;
+      if (!isTravelerMode() && w.author !== (userIdentity.nickname || '訪客')) return;
+      tempWishPhotoDataUrl = w.photoDataUrl || '';
+      document.getElementById('wishModalTitle').textContent = '編輯許願';
+      document.getElementById('wishEditIdInput').value = w.id;
+      document.getElementById('wishNameInput').value = w.name;
+      document.getElementById('wishQtyInput').value = w.qty || 1;
+      document.getElementById('wishNoteInput').value = w.note || '';
+      document.querySelectorAll('.wish-store-cb').forEach(cb => { cb.checked = (w.stores || []).includes(cb.value); });
+      document.getElementById('addWishModal').classList.remove('hidden');
+    };
     window.closeAddWishModal = () => document.getElementById('addWishModal').classList.add('hidden');
     window.handleWishPhotoSelect = (e) => { const f = e.target.files[0]; if (!f) return; compressImage(f, 440, 0.7, (url) => { tempWishPhotoDataUrl = url; document.getElementById('wishPhotoPreviewImg').src = url; document.getElementById('wishPhotoPreviewBox').classList.remove('hidden'); }); };
     window.saveNewWishItem = (e) => {
       e.preventDefault();
+      const editId = document.getElementById('wishEditIdInput').value;
       const stores = Array.from(document.querySelectorAll('.wish-store-cb:checked')).map(c => c.value);
       tripState.wishpoolItems = tripState.wishpoolItems || [];
-      tripState.wishpoolItems.unshift({
-        id: 'wish-' + Date.now(),
-        author: userIdentity.nickname || '家人',
-        stores,
-        name: document.getElementById('wishNameInput').value.trim(),
-        qty: Number(document.getElementById('wishQtyInput').value) || 1,
-        note: document.getElementById('wishNoteInput').value.trim(),
-        photoDataUrl: tempWishPhotoDataUrl,
-        status: 'searching'
-      });
+      if (editId) {
+        const target = tripState.wishpoolItems.find(x => x.id === editId);
+        if (target && (isTravelerMode() || target.author === (userIdentity.nickname || '訪客'))) {
+          target.stores = stores;
+          target.name = document.getElementById('wishNameInput').value.trim();
+          target.qty = Number(document.getElementById('wishQtyInput').value) || 1;
+          target.note = document.getElementById('wishNoteInput').value.trim();
+          if (tempWishPhotoDataUrl) target.photoDataUrl = tempWishPhotoDataUrl;
+        }
+      } else {
+        tripState.wishpoolItems.unshift({
+          id: 'wish-' + Date.now(),
+          author: userIdentity.nickname || '訪客',
+          stores,
+          name: document.getElementById('wishNameInput').value.trim(),
+          qty: Number(document.getElementById('wishQtyInput').value) || 1,
+          note: document.getElementById('wishNoteInput').value.trim(),
+          photoDataUrl: tempWishPhotoDataUrl,
+          status: 'searching'
+        });
+      }
       closeAddWishModal();
       syncStateEverywhere();
       renderWishpoolSection();
     };
+    window.deleteWishItem = (wishId) => {
+      const target = (tripState.wishpoolItems || []).find(w => w.id === wishId);
+      if (!target) return;
+      if (!isTravelerMode() && target.author !== (userIdentity.nickname || '訪客')) return;
+      tripState.wishpoolItems = tripState.wishpoolItems.filter(w => w.id !== wishId);
+      syncStateEverywhere();
+      renderWishpoolSection();
+    };
     function renderWishpoolSection() {
-      const list = (tripState.wishpoolItems || []).filter(w => isTravelerMode() || w.author === userIdentity.nickname);
-      document.getElementById('wishpoolListContainer').innerHTML = list.length ? list.map(w => `
-        <div class="sketch-card bg-white border-snow-200 rounded-2xl p-3 space-y-1.5">
-          <div class="flex justify-between text-xs font-extrabold"><span>${w.author} • ${w.name} x${w.qty}</span><span class="text-ice-700">${w.status}</span></div>
+      const myName = userIdentity.nickname || '訪客';
+      const list = (tripState.wishpoolItems || []).filter(w => isTravelerMode() || w.author === myName);
+      document.getElementById('wishpoolListContainer').innerHTML = list.length ? list.map(w => {
+        const canEdit = isTravelerMode() || w.author === myName;
+        return `<div class="sketch-card bg-white border-snow-200 rounded-2xl p-3 space-y-1.5">
+          <div class="flex justify-between items-center text-xs font-extrabold">
+            <span>${w.author} • ${w.name} x${w.qty}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-ice-700">${w.status}</span>
+              ${canEdit ? `<button type="button" onclick="openEditWishModal('${w.id}')" class="px-2 py-0.5 rounded bg-snow-100 text-ink-700">編輯</button><button type="button" onclick="deleteWishItem('${w.id}')" class="px-2 py-0.5 rounded bg-snow-100 text-rose-600">刪除</button>` : ''}
+            </div>
+          </div>
           ${w.note ? `<p class="text-[11px] text-ink-600">${w.note}</p>` : ''}
-        </div>`).join('') : `<div class="sketch-card bg-white border-dashed border-snow-300 rounded-2xl p-6 text-center text-xs text-ink-500">尚無許願項目</div>`;
+        </div>`;
+      }).join('') : `<div class="sketch-card bg-white border-dashed border-snow-300 rounded-2xl p-6 text-center text-xs text-ink-500">尚無許願項目</div>`;
     }
 
     // -------------------- 航班 / 身分 / 通知 / 工具 --------------------
     window.openEditFlightModal = (type) => {
+      if (!isTravelerMode()) return;
       const f = tripState.flights[type] || DEFAULT_TRIP_STATE.flights[type];
       document.getElementById('editFlightTypeInput').value = type;
       document.getElementById('editFlightModalTitle').textContent = type === 'outbound' ? '修改去程航班' : '修改回程航班';
@@ -1235,6 +1325,7 @@
     window.closeEditFlightModal = () => document.getElementById('editFlightModal').classList.add('hidden');
     window.saveFlightInfo = (e) => {
       e.preventDefault();
+      if (!isTravelerMode()) return;
       const type = document.getElementById('editFlightTypeInput').value;
       tripState.flights[type] = {
         depDate: document.getElementById('flightDepDateInput').value.trim(),
@@ -1251,20 +1342,35 @@
       renderAll();
     };
 
-    window.openIdentityModal = () => document.getElementById('identityModal').classList.remove('hidden');
+    window.openIdentityModal = () => {
+      selectTravelerAccount(selectedTravelerName);
+      document.getElementById('identityModal').classList.remove('hidden');
+    };
     window.closeIdentityModal = () => document.getElementById('identityModal').classList.add('hidden');
-    window.selectTravelerAccount = (name) => { selectedTravelerName = name; };
+
+    window.selectTravelerAccount = (name) => {
+      selectedTravelerName = name;
+      ['小吉郎', '吉郎'].forEach(t => {
+        const btn = document.getElementById(`travelerPick-${t}`);
+        if (!btn) return;
+        btn.className = t === name
+          ? 'py-2 rounded-xl border-2 border-ice-600 bg-snow-100 text-ice-700 text-xs font-extrabold'
+          : 'py-2 rounded-xl border border-snow-300 bg-white text-ink-700 text-xs font-bold';
+      });
+    };
+
     window.saveFamilyIdentity = () => {
-      const name = document.getElementById('identityNameInput').value.trim();
-      if (!name) return;
-      userIdentity = { nickname: name, role: FIXED_TRAVELER_NAMES.includes(name) ? 'traveler' : 'family', configured: true };
+      const name = document.getElementById('identityNameInput').value.trim() || '訪客';
+      userIdentity = { nickname: name, role: 'family', configured: true };
       localStorage.setItem(IDENTITY_KEY, JSON.stringify(userIdentity));
       tripState.visitorsLog = tripState.visitorsLog || {};
       tripState.visitorsLog[name] = { name, visitCount: (tripState.visitorsLog[name]?.visitCount || 0) + 1, lastSeenAt: Date.now() };
       syncStateEverywhere();
       closeIdentityModal();
       renderAll();
+      showToast(`已切換為訪客：${name}`);
     };
+
     window.verifyAndLoginTraveler = () => {
       const code = document.getElementById('travelerPasscodeInput').value.trim();
       if (computeSaltedPasscodeHash(code) !== (tripState.travelerPasscodeHash || DEFAULT_PASSCODE_HASH)) { showToast('密碼錯誤'); return; }
@@ -1272,6 +1378,7 @@
       localStorage.setItem(IDENTITY_KEY, JSON.stringify(userIdentity));
       closeIdentityModal();
       renderAll();
+      showToast(`已登入旅行者：${selectedTravelerName}`);
     };
 
     window.openAdminConsoleModal = () => {
